@@ -68,6 +68,16 @@ For production, choose one of these:
    `VITE_API_BASE_URL=https://api.your-domain.com`. The refresh cookie is `SameSite=Strict`, so this only works
    when both are on the same site (e.g. `app.example.com` and `api.example.com`) and the API allows credentials.
 
+### Deploying to Vercel
+
+[`vercel.json`](vercel.json) uses option 1 on Vercel: it builds with Vite and rewrites `/api/*` and `/health/*` to the
+API on Render (`https://jobtracker-api.onrender.com`), so the browser sees one origin. Every other path serves
+`index.html` for client-side routing. Import the repository in Vercel and leave `VITE_API_BASE_URL` unset. If the
+Render service has a different host name, change both rewrite destinations. The backend README's "Free hosting"
+section covers the Render and Neon side.
+
+The free Render instance sleeps after 15 minutes idle, so the first request after a pause can take about a minute.
+
 ## Scripts
 
 | Script                                      | What it does                                                           |
